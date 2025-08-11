@@ -1,0 +1,55 @@
+﻿
+@{
+    var currentPath = ViewContext.HttpContext.Request.Path.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="~/Content/bootstrap.min.css"
+          rel="stylesheet" />
+    <script src="~/Content/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="~/Asset/CSS/admin_layout.css" />
+</head>
+<body>
+    <div>
+        <div class="container-fluid">
+            <div class="header">
+                <div class="main-title">
+                    <a href="@Url.Action("Index", "Books", "Books")" class="name-page">Admin</a>
+                </div>
+                <div class="site-action">
+                    <a href="~/ClientLayout/Home">Thoát</a> 
+                </div>
+            </div>
+            <div class="content">
+                <div class="hoz-navgi">
+                    <ul>
+                        <li><a class="@(currentPath.Contains("/Books") ? "active" : "")" href="@Url.Action("Index", "Books")">Sản phẩm</a></li>
+                        <li><a class="@(currentPath.Contains("/Categories") ? "active" : "")" href="@Url.Action("Index", "Categories")">Loại sách</a></li>
+                        <li><a class="@(currentPath.Contains("/Publishers") ? "active" : "")" href="@Url.Action("Index", "Publishers")">Nhà xuất bản</a></li>
+                        <li><a class="@(currentPath.Contains("/Orders") ? "active" : "")" href="@Url.Action("Index", "Orders")">Đơn hàng</a></li>
+                        <li><a class="@(currentPath.Contains("/Users") ? "active" : "")" href="@Url.Action("Index", "Users")">Tài khoản</a></li>
+                        <li><a class="@(currentPath.Contains("/RevenueStatistics") ? "active" : "")" href="@Url.Action("Index", "RevenueStatistics")">Thống kê bán hàng</a></li>
+                    </ul>
+                    <div class="log_out">
+                        <a href="~/ClientLayout/Logout">Đăng xuất<img src="~/Asset/Icon/log-out.png" alt="Log_out" /></a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="right-side">
+                    <div class="para">
+                        @RenderBody()
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

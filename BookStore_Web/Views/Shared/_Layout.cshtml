@@ -1,0 +1,525 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Asset/CSS/font/themify-icons.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: #000;
+            background-color: #fff;
+            font-family: "Roboto", sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 27px;
+        }
+
+        a {
+            -webkit-transition: all 300ms ease-in-out;
+            transition: all 300ms ease-in-out;
+        }
+
+            a:hover,
+            a:focus {
+                text-decoration: none;
+                outline: 0px;
+            }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #000;
+            font-weight: 700;
+        }
+
+        img {
+            display: block;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        section {
+            display: block;
+            position: relative;
+            padding: 50px 0;
+            width: 100%;
+        }
+
+
+
+        #search-box {
+            background-color: #fff;
+        }
+
+            #search-box #search-text {
+                position: relative;
+                border: none;
+                outline: none;
+                background-color: none;
+                width: 0;
+                padding: 6px;
+                font-size: 15px;
+                border-radius: 20px;
+                transition: all 0.3s ease-in-out;
+            }
+
+                #search-box:hover #search-text,
+                #search-box #search-text:valid {
+                    width: 200px;
+                    padding: 5px 32px 5px 7px;
+                    border: 1px solid #000;
+                }
+
+            #search-box #search-btn {
+                position: absolute;
+                right: 15px;
+                bottom: 12px;
+                background-color: none;
+                border: none;
+                outline: none;
+                background-color: #fff;
+                color: #000;
+                padding: 2px;
+                cursor: pointer;
+                border-radius: 50%;
+            }
+
+        .btn,
+        .btn-default {
+            color: #fff;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 0.8;
+            text-transform: capitalize;
+            min-width: 170px;
+            padding: 20px 25px;
+        }
+
+        .btn-default {
+            background-color: #ff5353;
+            border-radius: 3px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+            .btn-default:hover {
+                background-color: #fff;
+                -webkit-box-shadow: 0 0 30px 5px rgba(0, 0, 0, 0.05);
+                box-shadow: 0 0 30px 5px rgba(0, 0, 0, 0.05);
+            }
+
+        .btn-round {
+            border-radius: 50px;
+        }
+
+        .btn-outline {
+            border: 2px solid #fff;
+        }
+
+        .btn:focus,
+        .btn-default:focus {
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+        .btn.icon-left i,
+        .icon-left.btn-default i {
+            line-height: 0.8;
+            margin-right: 20px;
+        }
+
+        .icon {
+            color: #000;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+            .icon:hover {
+                color: #ff5353;
+            }
+
+        .sec-heading {
+            position: relative;
+            margin-bottom: 80px;
+        }
+
+            .sec-heading .sec-title {
+                font-size: 36px;
+                text-align: center;
+                text-transform: uppercase;
+                margin-bottom: 0;
+            }
+
+        /*******************************
+        * Header
+        */
+
+
+        .top-header {
+            background-color: #fef7f6;
+            padding: 8px 0;
+        }
+
+            .top-header span {
+                color: #000;
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 300;
+                text-transform: uppercase;
+                position: relative;
+            }
+
+                .top-header span:not(:last-child) {
+                    padding-right: 15px;
+                }
+
+        .form-login {
+            float: right;
+            position: relative;
+            top: -25px;
+        }
+
+            .form-login ul li {
+                display: inline;
+            }
+
+                .form-login ul li a {
+                    padding: 8px;
+                    margin-right: 2px;
+                    text-decoration: none;
+                    color: #000;
+                }
+
+                    .form-login ul li a:hover {
+                        border: none;
+                        text-decoration: none;
+                        color: #ff5d7b;
+                        font-weight: bold;
+                        border-bottom: 3px solid #ff5d7b;
+                    }
+
+        .logo {
+            margin-left: 100px;
+            width: 100px;
+            height: 100px;
+        }
+
+
+
+        /*******************************
+        * Navigation menu
+        */
+        .navbar {
+            padding: 0;
+            width: 100%;
+        }
+
+            .navbar .icon {
+                position: relative;
+                font-size: 18px;
+                padding: 10px;
+            }
+
+        .navbar-nav {
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+        }
+
+            .navbar-nav ul li {
+                position: relative;
+                display: inline-block;
+            }
+
+                .navbar-nav ul li a {
+                    color: #000;
+                    display: inline-block;
+                    font-size: 14px;
+                    font-weight: 500;
+                    line-height: 0.8;
+                    padding: 10px 15px;
+                    text-transform: uppercase;
+                    border-bottom: 3px solid #fff;
+                    text-decoration: none;
+                }
+
+                    .navbar-nav ul li a li.current-menu-item a,
+                    .navbar-nav ul li a:hover {
+                        color: #ff5353;
+                        border-bottom: 3px solid #ff5353;
+                        font-size: 15px;
+                    }
+
+            .navbar-nav li .sub-menu {
+                background-color: #fff;
+                -webkit-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.07);
+                box-shadow: 0 2px 15px rgba(0, 0, 0, 0.07);
+                -webkit-transition: all 300ms ease;
+                transition: all 300ms ease;
+            }
+
+        .d-inline-flex {
+            float: right;
+        }
+
+        .itemCount {
+            position: absolute;
+            background-color: #ff5353;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            top: 40px;
+            right: 20px;
+            color: #fff;
+            font-size: 8px;
+            font-weight: 400;
+            line-height: 16px;
+            text-align: center;
+        }
+
+        .line {
+            position: relative;
+            border-bottom: 2px solid #808080;
+        }
+
+            .line::before {
+                content: " ";
+                position: absolute;
+                left: 150px;
+                right: 150px;
+                bottom: -8px;
+                border-bottom: 1px solid #000;
+            }
+
+        .widget {
+            position: relative;
+        }
+
+            .widget .widget-title {
+                font-size: 16px;
+                margin-bottom: 0;
+                text-transform: uppercase;
+                text-decoration: none;
+            }
+
+        .widget-navigation li a {
+            font-size: 14px;
+            color: #888;
+            line-height: 30px;
+            text-decoration: none;
+        }
+
+            .widget-navigation li a:hover {
+                color: #ff5353;
+            }
+
+        .widget-social .social-media a {
+            background-color: #fff;
+            line-height: 32px;
+            text-align: center;
+            height: 30px;
+            width: 30px;
+        }
+
+            .widget-social .social-media a:hover {
+                background-color: #ff5353;
+                color: #fff;
+            }
+
+        .social-media a {
+            display: inline-block;
+            font-size: 14px;
+            color: #000;
+        }
+
+            .social-media a:not(:last-child) {
+                margin-right: 10px;
+            }
+
+        .footer {
+            background-color: #e9e2d8;
+            border-top: 2px solid #c0c0c0;
+        }
+
+            .footer .widget .widget-title {
+                margin-bottom: 25px;
+            }
+
+
+
+
+        .foo-top {
+            padding: 80px 15px;
+            border-bottom: 1px solid #d6d8d9;
+        }
+    </style>
+</head>
+<body>
+    @{ var user = Session["User"] as BookStore_Web.Models.User;}
+    <!-- Header strat -->
+    <header class="header">
+        <div class="top-header">
+            <div class="container">
+                <div>
+                    <span>Phone: +01 256 25 235</span>
+                </div>
+                <div class="form-login">
+                    @if (user != null)
+                    {
+                        <ul class="form-a">
+                            <li>Xin chào, <a href=""> @user.name  </a></li>
+                            <li><a href="~/ClientLayout/Logout">Đăng xuất</a></li>
+                        </ul>
+                    }
+                    else
+                    {
+                        <ul>
+                            <li>@Html.ActionLink("Đăng kí", "Register", "ClientLayout")</li>  |
+                            <li>@Html.ActionLink("Đăng nhập", "Login", "ClientLayout")</li>
+                        </ul>
+
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="container line">
+            <nav class="navbar">
+                <!-- Site logo -->
+                <a href="~/ClientLayout/Home" class="logo">
+                    <img src="~/Asset/Images/logo.jpg" alt="" height="100" width="100" />
+                </a>
+                <div class="navbar-nav">
+                    <ul>
+                        <li><a href="~/ClientLayout/Home">Trang chủ</a></li>
+                        <li><a href="~/ClientLayout/Shop">Sản phẩm</a></li>
+                        <li><a href="~/ClientLayout/About">Giới thiệu</a></li>
+                        <li><a href="~/ClientLayout/Contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-inline-flex align-items-center" style="margin-right:30px">
+                    <div class="search-icon icon">
+                        <div id="search-box">
+                            @using (Html.BeginForm("SearchResult", "Search"))
+                            {
+                                <a>@Html.TextBox("tuKhoa", "", htmlAttributes: new { @id = "search-text", @placeholder = "Tìm kiếm tại đây...", @required = "true" })</a>
+                                @*<input type="text" id="search-text" placeholder="Tìm kiếm tại đây..." required />*@
+                                <button type="submit" id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            }
+                        </div>
+
+                    </div>
+                    <a href="~/GioHang/GioHang" class="cart-bag icon">
+                        <!-- <img src="images/icons/bag.png" alt=""> -->          
+                        @*@Html.Action("GioHangPartial", "GioHang")*@
+                        @*<img src="~/Content/Images/cart.png" />
+                            <span class="itemCount">@ViewBag.TongSoLuong</span>*@
+                    </a>
+                    <!-- Đăng nhập thành công hiện cái này -->
+                    <!-- <a href="#" class="wishlist icon">
+                      <i class=""></i>
+                      <span class="itemCount"></span>
+                    </a> -->
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Header end -->
+
+    @RenderBody()
+
+    <!-- Footer strat -->
+    <footer class="footer">
+        <div class="container foo-top">
+            <div class="row">
+                <div class="col-md-2 col-sm-6">
+                    <div class="widget widget-navigation">
+                        <h4 class="widget-title">About us</h4>
+                        <ul>
+                            <li><a href="#">Who we are</a></li>
+                            <li><a href="#">Work with us</a></li>
+                            <li><a href="#">Become a supplier</a></li>
+                            <li><a href="#">Investor relations</a></li>
+                            <li><a href="#">Our devices</a></li>
+                            <li><a href="#">Affiliate program</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2 offset-md-1 col-sm-6">
+                    <div class="widget widget-navigation">
+                        <h4 class="widget-title">Useful links</h4>
+                        <ul>
+                            <li><a href="#">Who we are</a></li>
+                            <li><a href="#">Work with us</a></li>
+                            <li><a href="#">Become a supplier</a></li>
+                            <li><a href="#">Investor relations</a></li>
+                            <li><a href="#">Our devices</a></li>
+                            <li><a href="#">Affiliate program</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2 offset-md-1 col-sm-6">
+                    <div class="widget widget-navigation">
+                        <h4 class="widget-title">Online shopping</h4>
+                        <ul>
+                            <li><a href="#">Who we are</a></li>
+                            <li><a href="#">Work with us</a></li>
+                            <li><a href="#">Become a supplier</a></li>
+                            <li><a href="#">Investor relations</a></li>
+                            <li><a href="#">Our devices</a></li>
+                            <li><a href="#">Affiliate program</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-3 offset-md-1 col-sm-6">
+                    <div class="widget widget-app">
+                        <h4 class="widget-title">experience app on mobile</h4>
+                        <div class="app-btn">
+                            <a href="#" class="google-play">
+                                <i class="ti-android"></i>
+                                <p><span>get it on</span>Goole play</p>
+                            </a>
+                            <a href="#" class="app-store">
+                                <i class="ti-apple"></i>
+                                <p><span>get it on</span>app store</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="widget widget-social">
+                        <h4 class="widget-title">Online shopping</h4>
+                        <div class="social-media">
+                            <a href="#"><i class="ti-facebook"></i></a>
+                            <a href="#"><i class="ti-twitter-alt"></i></a>
+                            <a href="#"><i class="ti-pinterest"></i></a>
+                            <a href="#"><i class="ti-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <!-- Footer end -->
+</body>
+</html>

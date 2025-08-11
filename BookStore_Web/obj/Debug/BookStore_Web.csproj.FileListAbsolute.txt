@@ -1,0 +1,2 @@
+D:\Code_C#\Web_C#\BookStore_Web\BookStore_Web\obj\Debug\BookStore_Web.csproj.AssemblyReference.cache
+D:\Code_C#\Web_C#\BookStore_Web\BookStore_Web\obj\Debug\BookStore_Web.csproj.CoreCompileInputs.cache
